@@ -1,0 +1,14 @@
+SampleID	SYNTHETIC-DEMO
+TestDate	01/01/2099
+manufacturer	Fictional example
+Nominal diameter(mm)	400
+internaldiameter(mm)	402
+L(mm)	300
+H(mm)	5
+-----------Curve----------
+Time	Load	Elong	Disp	Stress	Strain
+0	0	0	0	0	0
+1	1	0.1	-10	0	0
+2	2	0.2	-20	0	0
+3	3	0.3	-30	0	0
+4	4	0.4	-40	0	0
