@@ -1,0 +1,9 @@
+*.exe
+*.dll
+*.sys
+*.mdb
+*.accdb
+*.pdb
+SELFTEST.txt
+*.log
+!examples/
