@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Globalization;
@@ -122,11 +122,15 @@ namespace PipeLab {
     DataGridView measurements=new DataGridView(); Series current; string currentSource=""; List<string> examples=new List<string>();
     static Color teal=Color.FromArgb(0,107,99), navy=Color.FromArgb(17,47,69);
     public MainForm() {
-      Text="PipeLab · Offline preview";MinimumSize=new Size(850,600);Size=new Size(1100,780);StartPosition=FormStartPosition.CenterScreen;
+      Text="PipeLab 1.9.0 · Offline QC";MinimumSize=new Size(850,600);Size=new Size(1100,780);StartPosition=FormStartPosition.CenterScreen;
       Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(244,247,250);
       Label banner=new Label();banner.Text="  PipeLab   |   Лаборатория стеклопластиковых труб";banner.Dock=DockStyle.Top;banner.Height=42;banner.BackColor=navy;banner.ForeColor=Color.White;banner.Font=new Font(Font.FontFamily,14,FontStyle.Bold);banner.TextAlign=ContentAlignment.MiddleLeft;
       status.Dock=DockStyle.Bottom;status.Height=30;status.Text="  Автономно · архив и ручной ввод · управление прессом отключено";status.ForeColor=teal;
-      TabControl tabs=new TabControl();tabs.Dock=DockStyle.Fill;TabPage card=new TabPage("Карточка трубы"), curves=new TabPage("Графики MaxTest"), calc=new TabPage("Расчёт ASTM D2412-21"), db=new TabPage("Архив MDB"), sim=new TabPage("СИМУЛЯЦИЯ"), auto=new TabPage("Автоимпорт TXT");TabPage wizard=new TabPage("Мастер ОТК");wizard.Controls.Add(new WizardPanel());tabs.TabPages.Add(wizard);tabs.TabPages.Add(card);tabs.TabPages.Add(curves);tabs.TabPages.Add(calc);tabs.TabPages.Add(db);tabs.TabPages.Add(sim);tabs.TabPages.Add(auto);
+      TabControl tabs=new TabControl();tabs.Dock=DockStyle.Fill;TabPage card=new TabPage("Карточка трубы"), curves=new TabPage("Графики MaxTest"), calc=new TabPage("Расчёт ASTM D2412-21"), db=new TabPage("Архив MDB"), sim=new TabPage("СИМУЛЯЦИЯ"), auto=new TabPage("Автоимпорт TXT"), ledger=new TabPage("Журнал ОТК");TabPage wizard=new TabPage("Мастер ОТК");
+      ProtocolArchive protocolStore=new ProtocolArchive(Path.Combine(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PipeLab"),"Protocols"));
+      ProtocolRegisterPanel register=new ProtocolRegisterPanel(protocolStore,delegate(TxtArchive t,string name){ShowSeries(t.Curve,name+" · архив ОТК");tabs.SelectedTab=curves;});
+      wizard.Controls.Add(new WizardPanel(protocolStore,delegate{register.RefreshRows();tabs.SelectedTab=ledger;}));ledger.Controls.Add(register);
+      tabs.TabPages.Add(wizard);tabs.TabPages.Add(ledger);tabs.TabPages.Add(auto);tabs.TabPages.Add(curves);tabs.TabPages.Add(db);tabs.TabPages.Add(card);tabs.TabPages.Add(calc);tabs.TabPages.Add(sim);
       Controls.Add(tabs);Controls.Add(status);Controls.Add(banner);
       SetupCard(card);SetupCurves(curves);SetupAstm(calc);SetupMdb(db,tabs,curves,card);SetupReplay(sim);auto.Controls.Add(new SavedImportsPanel(delegate(TxtArchive t){ShowSeries(t.Curve,t.Label()+" · копия экспорта");tabs.SelectedTab=curves;}));
       fields["date"].Text=DateTime.Today.ToString("dd.MM.yyyy");fields["pipe"].Text="Стеклопластик";
@@ -351,8 +355,8 @@ namespace PipeLab {
         if(ArchivePath.RelativeCurve("20990000000001")!=Path.Combine("2099","0000000001.LT")||ArchivePath.RelevantTable("Debug"))throw new Exception("Archive path failed.");
         string sample=Path.Combine(folder,"SYNTHETIC.txt");
         TxtArchive t=TxtArchive.Read(sample);if(t.Curve.Time.Length!=5||t.Curve.Peak!=4)throw new Exception("TXT parse failed.");
-        WizardReview.SelfTest(sample);SavedImportsTest.Run(sample);
-        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"PASS: synthetic curve, replay, PS, archive mapping, workflow review and TXT auto-import. No hardware queried.",Encoding.UTF8);return 0;
+        WizardReview.SelfTest(sample);SavedImportsTest.Run(sample);ProtocolArchive.SelfTest(sample);
+        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"PASS: synthetic curve, replay, PS, archive mapping, workflow review, TXT auto-import, protocol archive, hash verification and Excel XML export. No hardware queried.",Encoding.UTF8);return 0;
       }catch(Exception ex){File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"FAIL: "+ex.Message,Encoding.UTF8);return 1;}}
       Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new MainForm());return 0;
     }
