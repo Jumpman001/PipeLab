@@ -355,8 +355,8 @@ namespace PipeLab {
         if(ArchivePath.RelativeCurve("20990000000001")!=Path.Combine("2099","0000000001.LT")||ArchivePath.RelevantTable("Debug"))throw new Exception("Archive path failed.");
         string sample=Path.Combine(folder,"SYNTHETIC.txt");
         TxtArchive t=TxtArchive.Read(sample);if(t.Curve.Time.Length!=5||t.Curve.Peak!=4)throw new Exception("TXT parse failed.");
-        WizardReview.SelfTest(sample);SavedImportsTest.Run(sample);ProtocolArchive.SelfTest(sample);
-        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"PASS: synthetic curve, replay, PS, archive mapping, workflow review, TXT auto-import, protocol archive, hash verification and Excel XML export. No hardware queried.",Encoding.UTF8);return 0;
+        WizardReview.SelfTest(sample);SavedImportsTest.Run(sample);ProtocolArchive.SelfTest(sample);OfflineR4Tests.Run();
+        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"PASS: synthetic curve, replay, PS, archive mapping, workflow review, TXT auto-import, protocol archive, hash verification, Excel XML export, experimental offline R4 synthetic math. No hardware queried.",Encoding.UTF8);return 0;
       }catch(Exception ex){File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SELFTEST.txt"),"FAIL: "+ex.Message,Encoding.UTF8);return 1;}}
       Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new MainForm());return 0;
     }

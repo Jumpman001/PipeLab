@@ -17,7 +17,7 @@ Windows with .NET Framework C# compiler (3.5 preferred; 4.x compiler fallback). 
 Independent post-processing for older laboratory equipment, with portable data formats and reproducible tests. Improvement areas: English UI, validated standard-specific workflows, robust file validation, reporting, automated Windows CI, and community contributions. ISO calculations/tensile workflows are not implemented. Hardware control is out of scope.
 
 ## Measurement research
-Read [Measurement and calibration research](CALIBRATION_RESEARCH.md) for the offline findings: mode-dependent APIs, calibration maps, displacement and the evidence required before validated measurements. This is documentation only; no live hardware or calibration capability is added.
+Read [Measurement and calibration research](CALIBRATION_RESEARCH.md) for the offline findings: mode-dependent APIs, calibration maps, displacement and the evidence required before validated measurements. The experimental source-only R4 module includes offline PS at two candidate deflections, stiffness-factor arithmetic, provisional zero-fitting and conservative curve guards, with synthetic self-tests. It is not wired into the 1.9.0 GUI, not a verified standard implementation and not a calibrated machine interface.
 
 ## Русский
 Автономный прототип для инженеров ОТК: чтение готовых экспортов, графики, архивная симуляция, карточки, расчёт PS и черновой протокол. В 1.9.0 добавлен журнал ОТК с поиском, сохранением исходного TXT, проверкой SHA-256 и экспортом реестра в Excel XML. Нет драйверов и управления прессом. Примеры синтетические. Сборка x86 .NET 3.5 и синтетический самотест проверены вне Windows. Интерфейс Windows и Jet ещё не проверены. Не использовать как сертификат соответствия.
